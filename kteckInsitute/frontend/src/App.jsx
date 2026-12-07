@@ -1,9 +1,12 @@
 import React from 'react'
+import Header from './shared/ui/components/Header'
+import Section1 from './shared/ui/components/Section1'
 
 const App = () => {
   return (
     <div>
-      <h2 className="text-red-700">hello</h2>
+    <Header/>
+    <Section1/>
     </div>
   )
 }
