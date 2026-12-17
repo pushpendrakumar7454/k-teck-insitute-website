@@ -23,7 +23,7 @@ function Header() {
     <header className="sticky top-0 z-50 bg-[#080808] px-3 py-3 sm:px-5">
 
       {/* MAIN NAVBAR */}
-      <div className="relative mx-auto flex max-w-[1450px] min-h-[72px] items-center justify-between gap-3 rounded-xl border border-white/15 bg-black/85 px-3 shadow-[0_10px_40px_rgba(0,0,0,0.5)] backdrop-blur-2xl sm:px-5 lg:px-6">
+      <div className="relative mx-auto flex min-h-[72px] max-w-[1450px] items-center justify-between gap-3 rounded-xl border border-teal-400/15 bg-black/90 px-3 shadow-[0_4px_25px_rgba(0,181,160,0.07)] backdrop-blur-2xl sm:px-5 lg:px-6">
 
         {/* LOGO */}
         <a
@@ -31,28 +31,18 @@ function Header() {
           onClick={() => handleNavigation("Home")}
           className="group flex shrink-0 items-center gap-2.5"
         >
-
-          <div className="relative flex h-[52px] w-[52px] items-center justify-center sm:h-[58px] sm:w-[58px]">
-
-            {/* OUTER ROTATING RING */}
-            <div className="absolute inset-0 animate-spin rounded-full border-2 border-dashed border-teal-400 group-hover:[animation-play-state:paused]" />
-
-            {/* INNER ROTATING RING */}
-            <div className="absolute inset-[5px] animate-[spin_9s_linear_infinite_reverse] rounded-full border border-white/40 group-hover:[animation-play-state:paused]" />
-
-            {/* LOGO IMAGE */}
+          <div className="relative flex h-[60px] w-[60px] items-center justify-center sm:h-[64px] sm:w-[64px]">
             <img
               src="/image.png"
               alt="K-TEC Institute"
-              className="relative z-10 h-[44px] w-[44px] rounded-full object-contain transition duration-500 group-hover:scale-110 sm:h-[49px] sm:w-[49px]"
+              className="h-[52px] w-[52px] rounded-full object-contain transition-transform duration-300 group-hover:scale-105 sm:h-[56px] sm:w-[56px]"
             />
-
           </div>
 
           {/* BRAND TEXT */}
           <div className="leading-tight">
-            <h1 className="text-lg font-bold text-teal-300 tracking-wide sm:text-xl">
-              <span className="">K</span>-TEC
+            <h1 className="text-lg font-bold tracking-wide text-teal-300 sm:text-xl">
+              K-TEC
             </h1>
 
             <p className="mt-1 text-[8px] font-semibold tracking-[1.5px] text-gray-300 sm:text-[9px]">
@@ -63,12 +53,10 @@ function Header() {
               MULTIMEDIA & ANIMATION
             </p>
           </div>
-
         </a>
 
         {/* DESKTOP NAVIGATION */}
-        <nav className="hidden items-center gap-0.5 rounded-xl border border-white/15 bg-[#101010]/90 p-1 lg:flex">
-
+        <nav className="hidden items-center gap-0.5 rounded-xl border border-white/10 bg-[#101010]/90 p-1 lg:flex">
           {navLinks.map((item) => (
             <a
               key={item.name}
@@ -80,10 +68,7 @@ function Header() {
                   : "text-gray-400 hover:text-white"
               }`}
             >
-
-              {/* TEXT COMES FROM BELOW, OLD TEXT GOES ABOVE */}
               <span className="relative block overflow-hidden">
-
                 <span className="block transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">
                   {item.name}
                 </span>
@@ -91,10 +76,8 @@ function Header() {
                 <span className="absolute left-0 top-0 block translate-y-full text-white transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-0">
                   {item.name}
                 </span>
-
               </span>
 
-              {/* ACTIVE UNDERLINE */}
               <span
                 className={`absolute bottom-1 left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-teal-400 transition-all duration-300 ${
                   active === item.name
@@ -102,10 +85,8 @@ function Header() {
                     : "w-0 group-hover:w-1/2"
                 }`}
               />
-
             </a>
           ))}
-
         </nav>
 
         {/* RIGHT ACTION */}
@@ -114,9 +95,8 @@ function Header() {
           {/* REQUEST CALL */}
           <a
             href="#request-call"
-            className="group hidden items-center gap-2 rounded-full border border-teal-500/60 bg-white/[0.03] px-3 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:border-teal-400 hover:bg-teal-500/10 hover:shadow-[0_0_20px_rgba(20,184,166,0.15)] sm:flex sm:px-4"
+            className="group hidden items-center gap-2 rounded-full border border-teal-500/40 bg-white/[0.03] px-3 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:border-teal-400/70 hover:bg-teal-500/[0.07] hover:shadow-[0_0_14px_rgba(20,184,166,0.10)] sm:flex sm:px-4"
           >
-
             <svg
               className="h-4 w-4 text-teal-400 transition-transform duration-300 group-hover:-rotate-12"
               viewBox="0 0 24 24"
@@ -132,7 +112,6 @@ function Header() {
             </svg>
 
             Request Call
-
           </a>
 
           {/* MOBILE MENU BUTTON */}
@@ -140,32 +119,38 @@ function Header() {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle navigation"
             aria-expanded={menuOpen}
-            className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-white/[0.05] transition hover:border-teal-400 lg:hidden"
+            className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] transition hover:border-teal-400/50 hover:shadow-[0_0_10px_rgba(45,212,191,0.08)] lg:hidden"
           >
+            <span
+              className={`h-0.5 w-5 rounded bg-white transition-all duration-300 ${
+                menuOpen ? "translate-y-2 rotate-45" : ""
+              }`}
+            />
 
-            <span className={`h-0.5 w-5 rounded bg-white transition-all duration-300 ${menuOpen ? "translate-y-2 rotate-45" : ""}`} />
+            <span
+              className={`h-0.5 w-5 rounded bg-white transition-all duration-300 ${
+                menuOpen ? "opacity-0" : ""
+              }`}
+            />
 
-            <span className={`h-0.5 w-5 rounded bg-white transition-all duration-300 ${menuOpen ? "opacity-0" : ""}`} />
-
-            <span className={`h-0.5 w-5 rounded bg-white transition-all duration-300 ${menuOpen ? "-translate-y-2 -rotate-45" : ""}`} />
-
+            <span
+              className={`h-0.5 w-5 rounded bg-white transition-all duration-300 ${
+                menuOpen ? "-translate-y-2 -rotate-45" : ""
+              }`}
+            />
           </button>
-
         </div>
-
       </div>
 
       {/* MOBILE NAVIGATION */}
       <div
-        className={`mx-auto mt-2 max-w-[1450px] overflow-hidden rounded-xl border border-white/10 bg-[#111111] transition-all duration-500 ease-in-out lg:hidden ${
+        className={`mx-auto mt-2 max-w-[1450px] overflow-hidden rounded-xl border border-teal-400/10 bg-[#101514] shadow-[0_5px_22px_rgba(0,181,160,0.06)] transition-all duration-500 ease-in-out lg:hidden ${
           menuOpen
             ? "max-h-[480px] p-3 opacity-100"
             : "max-h-0 border-transparent p-0 opacity-0"
         }`}
       >
-
         <nav className="flex flex-col gap-0.5">
-
           {navLinks.map((item) => (
             <a
               key={item.name}
@@ -173,11 +158,10 @@ function Header() {
               onClick={() => handleNavigation(item.name)}
               className={`group flex min-h-10 items-center overflow-hidden rounded-lg px-4 text-sm font-medium transition-colors duration-300 hover:bg-white/[0.06] ${
                 active === item.name
-                  ? "bg-white/[0.05] text-teal-400"
+                  ? "bg-white/[0.04] text-teal-400"
                   : "text-gray-300 hover:text-white"
               }`}
             >
-
               <span className="relative block overflow-hidden">
                 <span className="block transition-transform duration-300 group-hover:-translate-y-full">
                   {item.name}
@@ -187,17 +171,15 @@ function Header() {
                   {item.name}
                 </span>
               </span>
-
             </a>
           ))}
-
         </nav>
 
         {/* MOBILE REQUEST CALL */}
         <a
           href="#request-call"
           onClick={() => setMenuOpen(false)}
-          className="mt-2 flex items-center justify-center gap-2 rounded-lg border border-teal-500/50 bg-teal-500/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-500/20"
+          className="mt-2 flex items-center justify-center gap-2 rounded-lg border border-teal-500/30 bg-teal-500/[0.06] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-500/[0.12]"
         >
           <svg
             className="h-4 w-4 text-teal-400"
@@ -215,9 +197,7 @@ function Header() {
 
           Request Call
         </a>
-
       </div>
-
     </header>
   );
 }
