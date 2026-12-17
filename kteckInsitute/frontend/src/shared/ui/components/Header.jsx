@@ -35,10 +35,10 @@ function Header() {
           <div className="relative flex h-[52px] w-[52px] items-center justify-center sm:h-[58px] sm:w-[58px]">
 
             {/* OUTER ROTATING RING */}
-            <div className="absolute inset-0 animate-spin rounded-full border-2 border-dashed border-teal-400" />
+            <div className="absolute inset-0 animate-spin rounded-full border-2 border-dashed border-teal-400 group-hover:[animation-play-state:paused]" />
 
             {/* INNER ROTATING RING */}
-            <div className="absolute inset-[5px] animate-[spin_9s_linear_infinite_reverse] rounded-full border border-white/40" />
+            <div className="absolute inset-[5px] animate-[spin_9s_linear_infinite_reverse] rounded-full border border-white/40 group-hover:[animation-play-state:paused]" />
 
             {/* LOGO IMAGE */}
             <img
@@ -51,8 +51,8 @@ function Header() {
 
           {/* BRAND TEXT */}
           <div className="leading-tight">
-            <h1 className="text-lg font-bold text-teal-300 tracking-wide  sm:text-xl">
-           <span className="">K</span>-TEC
+            <h1 className="text-lg font-bold text-teal-300 tracking-wide sm:text-xl">
+              <span className="">K</span>-TEC
             </h1>
 
             <p className="mt-1 text-[8px] font-semibold tracking-[1.5px] text-gray-300 sm:text-[9px]">

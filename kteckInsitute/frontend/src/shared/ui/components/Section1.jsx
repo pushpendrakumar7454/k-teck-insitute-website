@@ -51,7 +51,7 @@ function Section1() {
               href="#courses"
               className="group inline-flex items-center gap-3 rounded-lg bg-teal-300 px-5 py-3 text-xs font-bold text-[#071110] transition duration-300 hover:-translate-y-1 hover:bg-teal-200 hover:shadow-[0_10px_35px_rgba(94,234,212,0.2)] sm:px-6 sm:py-3.5 sm:text-sm"
             >
-              Explore Programs
+              Start Journey
               <span className="transition-transform group-hover:translate-x-1">
                 ↗
               </span>
@@ -250,7 +250,7 @@ function Section1() {
         <div className="course-marquee flex w-max items-center gap-9">
           {[...skills, ...skills].map((item, index) => (
             <div key={index} className="flex items-center gap-9">
-              <span className="whitespace-nowrap text-[11px] font-semibold text-gray-400">
+              <span className="whitespace-nowrapc cursor-pointer text-[11px] font-semibold text-gray-400">
                 {item}
               </span>
               <span className="text-teal-300">✳</span>
