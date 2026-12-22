@@ -23,34 +23,33 @@ function Header() {
     <header className="sticky top-0 z-50 bg-[#080808] px-3 py-3 sm:px-5">
 
       {/* MAIN NAVBAR */}
-      <div className="relative mx-auto flex min-h-[72px] max-w-[1450px] items-center justify-between gap-3 rounded-xl border border-teal-400/15 bg-black/90 px-3 shadow-[0_4px_25px_rgba(0,181,160,0.07)] backdrop-blur-2xl sm:px-5 lg:px-6">
+      <div className="relative mt-3 mx-auto flex min-h-[72px] max-w-[1450px] items-center justify-between gap-3 rounded-xl border border-teal-400/15 bg-black/90 px-3 shadow-[0_4px_25px_rgba(0,181,160,0.07)] backdrop-blur-2xl sm:px-5 lg:px-6">
 
-        {/* LOGO */}
+        {/* LOGO + BRAND TEXT */}
         <a
           href="#home"
           onClick={() => handleNavigation("Home")}
-          className="group flex shrink-0 items-center gap-2.5"
+          className="group relative flex shrink-0 items-center gap-3"
         >
-          <div className="relative flex h-[60px] w-[60px] items-center justify-center sm:h-[64px] sm:w-[64px]">
+          {/* BIG LOGO */}
+          <div className="relative flex h-[60px] w-[75px] shrink-0 items-center justify-center sm:h-[64px] sm:w-[85px]">
+
             <img
-              src="/image.png"
-              alt="K-TEC Institute"
-              className="h-[52px] w-[52px] rounded-full object-contain transition-transform duration-300 group-hover:scale-105 sm:h-[56px] sm:w-[56px]"
+              src="/image1.png"
+              alt="K-TEC Institute Logo"
+              className="absolute left-1/2 top-[80%] h-[100px] w-[100px] max-w-none -translate-x-1/2 -translate-y-1/2 bg-transparent object-contain transition-transform duration-300 group-hover:scale-105 sm:h-[115px] sm:w-[115px] lg:h-[140px] lg:w-[140px]"
             />
+
           </div>
 
-          {/* BRAND TEXT */}
-          <div className="leading-tight">
-            <h1 className="text-lg font-bold tracking-wide text-teal-300 sm:text-xl">
-              K-TEC
+          {/* TEXT BESIDE LOGO */}
+          <div className="flex pl-5 flex-col justify-center leading-tight">
+            <h1 className=" text-base font-bold  text-teal-300 sm:text-[23px]">
+              K-TEC INSTITUTE
             </h1>
 
-            <p className="mt-1 text-[8px] font-semibold tracking-[1.5px] text-gray-300 sm:text-[9px]">
-              INSTITUTE OF
-            </p>
-
-            <p className="text-[8px] font-bold tracking-[1px] text-gray-400 sm:text-[9px]">
-              MULTIMEDIA & ANIMATION
+            <p className="mt-1 whitespace-nowrap text-[9px] lg:text-[12px] font-semibold  text-gray-300 sm:text-[10px]">
+              MULTIMEDIA | ANIMATION
             </p>
           </div>
         </a>
