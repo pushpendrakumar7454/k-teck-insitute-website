@@ -20,35 +20,33 @@ function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#080808] px-3 py-3 sm:px-5">
+    <header className="sticky top-0 z-50 bg-[#080808] px-2 py-2 sm:px-4 sm:py-3 lg:px-5 lg:py-3">
 
       {/* MAIN NAVBAR */}
-      <div className="relative mt-3 mx-auto flex min-h-[72px] max-w-[1450px] items-center justify-between gap-3 rounded-xl border border-teal-400/15 bg-black/90 px-3 shadow-[0_4px_25px_rgba(0,181,160,0.07)] backdrop-blur-2xl sm:px-5 lg:px-6">
+      <div className="relative mx-auto mt-2 flex min-h-[65px] max-w-[1450px] items-center justify-between gap-2 rounded-xl border border-teal-400/15 bg-black/90 px-2 shadow-[0_4px_25px_rgba(0,181,160,0.07)] backdrop-blur-2xl sm:mt-3 sm:min-h-[70px] sm:px-4 lg:min-h-[72px] lg:px-5 lg:gap-3 lg:px-6">
 
         {/* LOGO + BRAND TEXT */}
         <a
           href="#home"
           onClick={() => handleNavigation("Home")}
-          className="group relative flex shrink-0 items-center gap-3"
+          className="group relative flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2.5 lg:gap-3"
         >
-          {/* BIG LOGO */}
-          <div className="relative flex h-[60px] w-[75px] shrink-0 items-center justify-center sm:h-[64px] sm:w-[85px]">
-
+          {/* LOGO */}
+          <div className="relative flex h-[55px] w-[48px] shrink-0 items-center justify-center sm:h-[60px] sm:w-[65px] lg:h-[60px] lg:w-[75px]">
             <img
               src="/image1.png"
               alt="K-TEC Institute Logo"
-              className="absolute left-1/2 top-[80%] h-[100px] w-[100px] max-w-none -translate-x-1/2 -translate-y-1/2 bg-transparent object-contain transition-transform duration-300 group-hover:scale-105 sm:h-[115px] sm:w-[115px] lg:h-[140px] lg:w-[140px]"
+              className="absolute left-1/2 top-[80%] h-[85px] w-[85px] max-w-none -translate-x-1/2 -translate-y-1/2 bg-transparent object-contain transition-transform duration-300 group-hover:scale-105 sm:h-[105px] sm:w-[105px] lg:h-[140px] lg:w-[140px]"
             />
-
           </div>
 
-          {/* TEXT BESIDE LOGO */}
-          <div className="flex pl-5 flex-col justify-center leading-tight">
-            <h1 className=" text-base font-bold  text-teal-300 sm:text-[23px]">
+          {/* BRAND TEXT */}
+          <div className="flex min-w-0 flex-col justify-center pl-1 sm:pl-2 lg:pl-4.5">
+            <h1 className="whitespace-nowrap pl-2  text-[13px] font-bold text-teal-300 sm:text-[19px] lg:text-[20px]">
               K-TEC INSTITUTE
             </h1>
 
-            <p className="mt-1 whitespace-nowrap text-[9px] lg:text-[12px] font-semibold  text-gray-300 sm:text-[10px]">
+            <p className="whitespace-nowrap pl-2.5 text-[8px] font-semibold text-gray-300 sm:text-[9px] lg:text-[11px]">
               MULTIMEDIA | ANIMATION
             </p>
           </div>
@@ -91,10 +89,10 @@ function Header() {
         {/* RIGHT ACTION */}
         <div className="flex shrink-0 items-center gap-2">
 
-          {/* REQUEST CALL */}
+          {/* REQUEST CALL - LAPTOP */}
           <a
             href="#request-call"
-            className="group hidden items-center gap-2 rounded-full border border-teal-500/40 bg-white/[0.03] px-3 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:border-teal-400/70 hover:bg-teal-500/[0.07] hover:shadow-[0_0_14px_rgba(20,184,166,0.10)] sm:flex sm:px-4"
+            className="group hidden items-center gap-2 rounded-full border border-teal-500/40 bg-white/[0.03] px-3 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:border-teal-400/70 hover:bg-teal-500/[0.07] hover:shadow-[0_0_14px_rgba(20,184,166,0.10)] lg:flex lg:px-4"
           >
             <svg
               className="h-4 w-4 text-teal-400 transition-transform duration-300 group-hover:-rotate-12"
@@ -109,16 +107,15 @@ function Header() {
                 d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3.08 5.18 2 2 0 0 1 5.07 3h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.72 2.79a2 2 0 0 1-.45 2.11L9.07 10.9a16 16 0 0 0 4 4l1.27-1.27a2 2 0 0 1 2.11-.45c.89.36 1.83.6 2.79.72A2 2 0 0 1 22 16.92Z"
               />
             </svg>
-
             Request Call
           </a>
 
-          {/* MOBILE MENU BUTTON */}
+          {/* MOBILE + TABLET MENU BUTTON */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle navigation"
             aria-expanded={menuOpen}
-            className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] transition hover:border-teal-400/50 hover:shadow-[0_0_10px_rgba(45,212,191,0.08)] lg:hidden"
+            className="flex h-9 w-9 shrink-0 flex-col items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] transition hover:border-teal-400/50 hover:shadow-[0_0_10px_rgba(45,212,191,0.08)] sm:h-10 sm:w-10 lg:hidden"
           >
             <span
               className={`h-0.5 w-5 rounded bg-white transition-all duration-300 ${
@@ -141,7 +138,7 @@ function Header() {
         </div>
       </div>
 
-      {/* MOBILE NAVIGATION */}
+      {/* MOBILE + TABLET NAVIGATION */}
       <div
         className={`mx-auto mt-2 max-w-[1450px] overflow-hidden rounded-xl border border-teal-400/10 bg-[#101514] shadow-[0_5px_22px_rgba(0,181,160,0.06)] transition-all duration-500 ease-in-out lg:hidden ${
           menuOpen
@@ -174,7 +171,7 @@ function Header() {
           ))}
         </nav>
 
-        {/* MOBILE REQUEST CALL */}
+        {/* MOBILE + TABLET REQUEST CALL */}
         <a
           href="#request-call"
           onClick={() => setMenuOpen(false)}
@@ -193,7 +190,6 @@ function Header() {
               d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3.08 5.18 2 2 0 0 1 5.07 3h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.72 2.79a2 2 0 0 1-.45 2.11L9.07 10.9a16 16 0 0 0 4 4l1.27-1.27a2 2 0 0 1 2.11-.45c.89.36 1.83.6 2.79.72A2 2 0 0 1 22 16.92Z"
             />
           </svg>
-
           Request Call
         </a>
       </div>
