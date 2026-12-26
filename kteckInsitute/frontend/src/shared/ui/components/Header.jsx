@@ -1,21 +1,20 @@
 
 import { useState } from "react";
+import { NavLink } from "react-router";
 
 const navLinks = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
-  { name: "Courses", href: "#courses" },
-  { name: "Bootcamp", href: "#bootcamp" },
-  { name: "Classroom", href: "#classroom" },
-  { name: "Career", href: "#career" },
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+  { name: "Courses", href: "/course" },
+  { name: "Bootcamp", href: "/bootcamp" },
+  { name: "Classroom", href: "/classroom" },
+  { name: "Career", href: "/career" },
 ];
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [active, setActive] = useState("Home");
 
-  const handleNavigation = (name) => {
-    setActive(name);
+  const handleNavigation = () => {
     setMenuOpen(false);
   };
 
@@ -26,9 +25,9 @@ function Header() {
       <div className="relative mx-auto mt-2 flex min-h-[65px] max-w-[1450px] items-center justify-between gap-2 rounded-xl border border-teal-400/15 bg-black/90 px-2 shadow-[0_4px_25px_rgba(0,181,160,0.07)] backdrop-blur-2xl sm:mt-3 sm:min-h-[70px] sm:px-4 lg:min-h-[72px] lg:px-5 lg:gap-3 lg:px-6">
 
         {/* LOGO + BRAND TEXT */}
-        <a
-          href="#home"
-          onClick={() => handleNavigation("Home")}
+        <NavLink
+          to="/"
+          onClick={handleNavigation}
           className="group relative flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2.5 lg:gap-3"
         >
           {/* LOGO */}
@@ -42,7 +41,7 @@ function Header() {
 
           {/* BRAND TEXT */}
           <div className="flex min-w-0 flex-col justify-center pl-1 sm:pl-2 lg:pl-4.5">
-            <h1 className="whitespace-nowrap pl-2  text-[13px] font-bold text-teal-300 sm:text-[19px] lg:text-[20px]">
+            <h1 className="whitespace-nowrap pl-2 text-[13px] font-bold text-teal-300 sm:text-[19px] lg:text-[20px]">
               K-TEC INSTITUTE
             </h1>
 
@@ -50,39 +49,45 @@ function Header() {
               MULTIMEDIA | ANIMATION
             </p>
           </div>
-        </a>
+        </NavLink>
 
         {/* DESKTOP NAVIGATION */}
         <nav className="hidden items-center gap-0.5 rounded-xl border border-white/10 bg-[#101010]/90 p-1 lg:flex">
           {navLinks.map((item) => (
-            <a
+            <NavLink
               key={item.name}
-              href={item.href}
-              onClick={() => handleNavigation(item.name)}
-              className={`group relative flex h-10 items-center justify-center overflow-hidden rounded-lg px-3 text-[13px] font-medium whitespace-nowrap transition-colors duration-300 hover:bg-white/[0.06] ${
-                active === item.name
-                  ? "text-white"
-                  : "text-gray-400 hover:text-white"
-              }`}
+              to={item.href}
+              onClick={handleNavigation}
+              className={({ isActive }) =>
+                `group relative flex h-10 items-center justify-center overflow-hidden rounded-lg px-3 text-[13px] font-medium whitespace-nowrap transition-colors duration-300 hover:bg-white/[0.06] ${
+                  isActive
+                    ? "text-white"
+                    : "text-gray-400 hover:text-white"
+                }`
+              }
             >
-              <span className="relative block overflow-hidden">
-                <span className="block transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">
-                  {item.name}
-                </span>
+              {({ isActive }) => (
+                <>
+                  <span className="relative block overflow-hidden">
+                    <span className="block transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">
+                      {item.name}
+                    </span>
 
-                <span className="absolute left-0 top-0 block translate-y-full text-white transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-0">
-                  {item.name}
-                </span>
-              </span>
+                    <span className="absolute left-0 top-0 block translate-y-full text-white transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-0">
+                      {item.name}
+                    </span>
+                  </span>
 
-              <span
-                className={`absolute bottom-1 left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-teal-400 transition-all duration-300 ${
-                  active === item.name
-                    ? "w-1/2"
-                    : "w-0 group-hover:w-1/2"
-                }`}
-              />
-            </a>
+                  <span
+                    className={`absolute bottom-1 left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-teal-400 transition-all duration-300 ${
+                      isActive
+                        ? "w-1/2"
+                        : "w-0 group-hover:w-1/2"
+                    }`}
+                  />
+                </>
+              )}
+            </NavLink>
           ))}
         </nav>
 
@@ -90,8 +95,8 @@ function Header() {
         <div className="flex shrink-0 items-center gap-2">
 
           {/* REQUEST CALL - LAPTOP */}
-          <a
-            href="#request-call"
+          <NavLink
+            to="/request-call"
             className="group hidden items-center gap-2 rounded-full border border-teal-500/40 bg-white/[0.03] px-3 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:border-teal-400/70 hover:bg-teal-500/[0.07] hover:shadow-[0_0_14px_rgba(20,184,166,0.10)] lg:flex lg:px-4"
           >
             <svg
@@ -108,7 +113,7 @@ function Header() {
               />
             </svg>
             Request Call
-          </a>
+          </NavLink>
 
           {/* MOBILE + TABLET MENU BUTTON */}
           <button
@@ -148,15 +153,17 @@ function Header() {
       >
         <nav className="flex flex-col gap-0.5">
           {navLinks.map((item) => (
-            <a
+            <NavLink
               key={item.name}
-              href={item.href}
-              onClick={() => handleNavigation(item.name)}
-              className={`group flex min-h-10 items-center overflow-hidden rounded-lg px-4 text-sm font-medium transition-colors duration-300 hover:bg-white/[0.06] ${
-                active === item.name
-                  ? "bg-white/[0.04] text-teal-400"
-                  : "text-gray-300 hover:text-white"
-              }`}
+              to={item.href}
+              onClick={handleNavigation}
+              className={({ isActive }) =>
+                `group flex min-h-10 items-center overflow-hidden rounded-lg px-4 text-sm font-medium transition-colors duration-300 hover:bg-white/[0.06] ${
+                  isActive
+                    ? "bg-white/[0.04] text-teal-400"
+                    : "text-gray-300 hover:text-white"
+                }`
+              }
             >
               <span className="relative block overflow-hidden">
                 <span className="block transition-transform duration-300 group-hover:-translate-y-full">
@@ -167,14 +174,14 @@ function Header() {
                   {item.name}
                 </span>
               </span>
-            </a>
+            </NavLink>
           ))}
         </nav>
 
         {/* MOBILE + TABLET REQUEST CALL */}
-        <a
-          href="#request-call"
-          onClick={() => setMenuOpen(false)}
+        <NavLink
+          to="/request-call"
+          onClick={handleNavigation}
           className="mt-2 flex items-center justify-center gap-2 rounded-lg border border-teal-500/30 bg-teal-500/[0.06] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-500/[0.12]"
         >
           <svg
@@ -191,7 +198,7 @@ function Header() {
             />
           </svg>
           Request Call
-        </a>
+        </NavLink>
       </div>
     </header>
   );
