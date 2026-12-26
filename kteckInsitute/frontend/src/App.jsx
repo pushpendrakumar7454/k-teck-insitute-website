@@ -9,6 +9,7 @@ import ECoursesSection from './shared/ui/components/ECoursesSection'
 import WhyKtecSection from './shared/ui/components/WhyKtecSection'
 import StudentGallery from './shared/ui/components/StudentGallery'
 import KtecBrand from './shared/ui/components/KtecBrand'
+import Footer from './shared/ui/components/Footer'
 
 const App = () => {
   return (
@@ -22,6 +23,7 @@ const App = () => {
   <WhyKtecSection/>
   <StudentGallery/>
   <KtecBrand/>
+  <Footer/>
     </div>
   )
 }
