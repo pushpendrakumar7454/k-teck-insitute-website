@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken'
-import { config } from '../config/config'
+import { config } from '../config/config.js'
 
 export const generateAccessToken=({userId})=>{
      return jwt.sign({userId},config.JWT_ACCESS_TOKEN,{expiresIn:"15m"})

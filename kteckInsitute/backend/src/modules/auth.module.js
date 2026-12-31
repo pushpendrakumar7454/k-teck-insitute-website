@@ -1,6 +1,6 @@
 import mongoose from 'mongoose'
 
-const authSchema=new mongoose({
+const authSchema=new mongoose.Schema({
     name:{
         type:String,
         required:true,
@@ -21,6 +21,9 @@ const authSchema=new mongoose({
     },
     password:{
         type:String,
+    },
+    refreshToken:{
+        type:String
     }
 })
 
