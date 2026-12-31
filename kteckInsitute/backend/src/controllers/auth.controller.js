@@ -1,8 +1,9 @@
 import userModel from "../modules/auth.module.js"
 import bycrpt from 'bcryptjs'
+import { generateAccessToken, generateRefreshToken } from "../utils/auth.utilis.js"
 
 
-const authRegisterController=async(req,res)=>{
+export const authRegisterController=async(req,res)=>{
     try {
         
     const{name,email,password,number}=req.body
@@ -24,7 +25,25 @@ const authRegisterController=async(req,res)=>{
         number
      })
 
+     const accessToken=generateAccessToken({userId:user._id})
+     const refreshToken=generateRefreshToken({userId:user._id})
+
+     res.cookie("refreshToken",refreshToken,{httpOnly:tue})
      
+     await userModel.findByIdAndUpdate(user._id,{refreshToken})
+
+
+     res.status(200).json({
+        message:"user register succefully",
+        data:{
+            user:{
+                name:user.name,
+                email:user.email,
+                number:user.number
+            },
+            accessToken
+        }
+     })
 
     } catch (error) {
         return res.status(500).json({
