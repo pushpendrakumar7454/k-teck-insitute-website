@@ -4,11 +4,11 @@ import { NavLink } from "react-router";
 
 const navLinks = [
   { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
   { name: "Courses", href: "/course" },
-  { name: "Bootcamp", href: "/bootcamp" },
-  { name: "Classroom", href: "/classroom" },
-  { name: "Career", href: "/career" },
+  { name: "About", href: "/about" },
+  { name: "Contact", href: "/contect" },
+  {name:"Service",href:"/service"}
+ 
 ];
 
 function Header() {
@@ -52,12 +52,12 @@ function Header() {
         </NavLink>
 
         {/* DESKTOP NAVIGATION */}
-        <nav className="hidden items-center gap-0.5 rounded-xl border border-white/10 bg-[#101010]/90 p-1 lg:flex">
+        <nav className="hidden mr-15 items-center gap-0.5 rounded-xl border border-white/10 bg-[#101010]/90 p-1 lg:flex">
           {navLinks.map((item) => (
             <NavLink
               key={item.name}
               to={item.href}
-              onClick={handleNavigation}
+             onClick={handleNavigation}
               className={({ isActive }) =>
                 `group relative flex h-10 items-center justify-center overflow-hidden rounded-lg px-3 text-[13px] font-medium whitespace-nowrap transition-colors duration-300 hover:bg-white/[0.06] ${
                   isActive
